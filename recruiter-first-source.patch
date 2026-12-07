@@ -1,0 +1,536 @@
+--- a/site-src/next/shared/content/en.mjs
++++ b/site-src/next/shared/content/en.mjs
+@@ -9,7 +9,7 @@
+   hero: "Software nobody can open. Products nobody has built yet. I make them work, then prove it.",
+   proofs: [
+     { title: "Reverse engineering", text: "Game clients read down to the wire and the memory layout, and kept working when the client updates." },
+-    { title: "Production systems", text: "The messaging and affiliate infrastructure of a deals business, with millions of delivery checks logged." },
++    { title: "Production systems", text: "The messaging and affiliate infrastructure of a deals business, with about {{n.checks}} delivery checks logged." },
+     { title: "Agent direction", text: "Parallel agent lanes with an evidence rule: a claim is not accepted until it is proven." },
+   ],
+   contact: {
+@@ -67,7 +67,7 @@
+   { id: "L6", group: "re", text: "Script recovery: a gated workflow (conductor, investigator, worker, independent verifier) that recovers compiled Lua modules and refuses to call a result complete until replay matches." },
+   { id: "L7", group: "re", text: "V Rising: a client plugin with projectile timing and a read-only diagnostics mode." },
+   { id: "L8", group: "net", case: "c6", text: "Account pipeline: a real browser and a lightweight client that presents itself the same way complete a multi-screen protected sign-up, with mail codes, two-factor setup, parallel workers and a dashboard." },
+-  { id: "L9", group: "net", case: "c3", text: "Input that moves like a person: camera and mouse behaviour modelled from recordings of the real client, compared wire to wire." },
++  { id: "L9", group: "net", case: "c2", text: "Input that moves like a person: camera and mouse behaviour modelled from recordings of the real client, compared wire to wire." },
+   { id: "L10", group: "net", text: "Transport measurement: an official client's encrypted traffic measured record by record and kept as the reference." },
+   { id: "L11", group: "prod", case: "c7", text: "Delivery monitor: did the promotion actually arrive? Telegram in, WhatsApp groups observed, every check stored as delivered, missed or unknown." },
+   { id: "L12", group: "prod", case: "c8", text: "Sender Lab: a controlled experiment across {{n.engines}} sending engines, one variable changed at a time, to learn which setup stays reliable." },
+@@ -76,7 +76,7 @@
+   { id: "L15", group: "prod", case: "c9", text: "Price collectors: probe first, then the cheapest method that works per store; plain requests where they work, a real browser only where nothing else does." },
+   { id: "L16", group: "prod", text: "A shopping assistant on the official WhatsApp Business API, with a durable outbox and hand-off to a person." },
+   { id: "L17", group: "prod", text: "Browser publishing service: deliveries per account and per group, dry-run by default, one process lock." },
+-  { id: "L18", group: "prod", text: "Deals app releases for web and Android; the API's install cut from {{n.bundleFrom}} to {{n.bundleTo}}." },
++  { id: "L18", group: "prod", case: "c13", text: "Deals app releases for web and Android; the API's install cut from {{n.bundleFrom}} to {{n.bundleTo}}." },
+   { id: "L19", group: "agents", case: "c12", text: "The agent shop: parallel lanes, plans on disk, an evidence rule, and a shared memory of over {{n.observations}} recorded observations." },
+   { id: "L20", group: "agents", case: "c12", href: "https://github.com/danzaio/win-mcp-pro", text: "win-mcp-pro (public): an MCP server that lets agents drive native Windows controls, read-only first, with tests that prove the refusals." },
+   { id: "L21", group: "agents", case: "c11", text: "A domain MCP server for game scripting that gives agents the SDK's real symbols, script comparison and patch diffs." },
+@@ -167,23 +167,11 @@
+     plain: "I rebuilt a game's client from scratch, without the screen, so it talks to the server exactly like the real one.",
+     problem: "Speaking a client's protocol natively means knowing every message, its fields and its timing. Fixing differences one at a time never ends.",
+     thought: "Record the real client, treat the recordings as the golden reference, and compare everything against them byte for byte. If my output differs from the reference, the reference wins.",
+-    delivered: "A native, headless C++ client in one executable, ported from an earlier Python version: the same wire protocol, scripts, dashboard and control panel. Tests compare against golden vectors generated from the reference. A fast incremental build, so two agent sessions can share one tree.",
++    delivered: "A native, headless C++ client in one executable, ported from an earlier Python version: the same wire protocol, scripts, dashboard and control panel. Tests compare against golden vectors generated from the reference. A fast incremental build, so two agent sessions can share one tree. Camera and mouse input modelled from the same recordings.",
+     proof: [
+       "Golden vectors compared byte for byte in the test suite.",
+       "The official client's encrypted traffic measured record by record and kept as the reference.",
+-    ],
+-    story: "osrs",
+-  },
+-  {
+-    id: "c3",
+-    title: "Input that moves like a person",
+-    kicker: "Input modelling · camera and mouse",
+-    plain: "A person does not move a camera or a mouse the way a program does. I measured the difference and closed it.",
+-    problem: "The client reports how the user moves. Synthetic input has a shape that real input does not.",
+-    thought: "Do not guess what \"human\" looks like. Record real sessions, find what the recordings actually contain, and model that. The recordings showed camera turns arrive as mouse drags, not as camera messages, so that is how they had to be produced.",
+-    delivered: "Camera turns as explicit drag actions with a style per profile, and a mouse lane compared wire to wire against the recordings.",
+-    proof: [
+-      "Each change was checked against recorded sessions of the official client, not against my idea of a person.",
++      "Camera and mouse input compared wire to wire against recorded sessions of the official client.",
+     ],
+     story: "osrs",
+   },
+@@ -232,14 +220,14 @@
+   {
+     id: "c7",
+     title: "Did the promotion arrive?",
+-    kicker: "Production · delivery monitoring",
++    kicker: "Production · WhatsApp delivery monitor",
+     plain: "A deals business posts offers to hundreds of WhatsApp groups. Nobody could say which ones actually arrived. Now every one is checked.",
+     problem: "A promotion goes out; some groups get it, some do not, and a silent miss costs revenue. There was no record either way.",
+     thought: "\"Not seen\" is not the same as \"missed\": the observer might be the thing that is offline. So there are three outcomes, not two (delivered, missed, unknown), and an offline observer never raises a false alarm.",
+-    delivered: "Promotion events taken in from Telegram, matched against what observers see in the groups inside a verification window, every check stored in PostgreSQL. A missed delivery enters a persisted outbox until the alert is confirmed sent. An operations dashboard, and a second interface shipped beside the first with no backend rewrite.",
++    delivered: "A Node.js and Fastify service with PostgreSQL and a React dashboard. Promotion events taken in from Telegram, matched against what observers see in the groups inside a verification window, every check stored. An observer that drops out is noticed at once and brought back automatically. A missed delivery enters a persisted outbox until the alert is confirmed sent.",
+     proof: [
++      "About {{n.checks}} delivery checks, close to {{n.delivery}} delivered.",
+       "One promotion's window covered {{n.groups}} groups.",
+-      "Millions of delivery checks stored.",
+     ],
+   },
+   {
+@@ -257,15 +245,15 @@
+   },
+   {
+     id: "c9",
+-    title: "Prices that are real",
+-    kicker: "Commerce · collectors and affiliate links",
+-    plain: "\"Half price\" is often a lie. To tell real deals from fake ones you first have to collect the prices, and every store guards them differently.",
+-    problem: "No API. Each store shows or hides its prices in its own way.",
++    title: "Every commission traced",
++    kicker: "Production · serverless affiliate pipeline",
++    plain: "A deals business earns on affiliate links. I built the serverless pipeline that makes the links and traces every commission, and the collectors that tell real deals from fake ones.",
++    problem: "Amazon, Mercado Livre and Awin each have their own links and reports, and no store offers an API for prices. Totals had to add up and stay auditable.",
+     thought: "Probe before building. Ten minutes of plain requests showed one store serves deal prices in static HTML and another blocks anonymous clients from both its pages and its API. So each source gets the cheapest method that works, and a browser only where nothing else does.",
+-    delivered: "Store probes and collectors; and on the commerce side, a serverless link builder and commission pipeline across {{n.networks}} affiliate networks (Amazon, Mercado Livre and Awin), with raw payloads kept append-only so any commission total can be traced to its source.",
++    delivered: "A serverless link builder and commission pipeline on AWS Lambda, API Gateway, DynamoDB and PostgreSQL, across {{n.networks}} affiliate networks (Amazon, Mercado Livre and Awin). Raw payloads kept append-only, so any commission total can be traced to its source; product-level reports reconciled with the networks' dashboards. Beside it, store probes and collectors.",
+     proof: [
+-      "Single and batch link endpoints behind one contract.",
+       "Every commission total traces back to the raw payload it came from.",
++      "Single and batch link endpoints behind one contract.",
+     ],
+   },
+   {
+@@ -294,16 +282,29 @@
+     href: "https://danzaio.github.io/champions/",
+   },
+   {
++    id: "c13",
++    title: "The API that carried an app",
++    kicker: "Production · Expo app and API releases",
++    plain: "A deals app on Expo, with its API in the same monorepo. I led the app's web and Android releases, and found out why the API's deploy weighed {{n.bundleFrom}}.",
++    problem: "The API's production install came out at {{n.bundleFrom}} and {{n.pkgFrom}} packages. The app's auth plugin pulled Expo, React Native and Metro into the server through optional peer dependencies.",
++    thought: "Fix it where it ships, not across the whole workspace. Turning peer installs off everywhere also cut the weight, but left {{n.peers}} peers missing in the app, and the app's native tree could not be tested without a device. So only the API's deploy drops optional dependencies, and the app stays untouched.",
++    delivered: "An API deploy built with pnpm deploy --prod --no-optional: {{n.bundleTo}} and {{n.pkgTo}} packages, no Expo in the server. The image is built ahead and shipped ready, so the host never builds it. Web and Android releases of the app.",
++    proof: [
++      "The API's deploy went from {{n.bundleFrom}} to {{n.bundleTo}}, {{n.bundleCut}} smaller.",
++      "The lean install was checked by loading the app and worker modules before it shipped.",
++    ],
++  },
++  {
+     id: "c12",
+     title: "The agent shop",
+-    kicker: "Orchestration · tools for agents",
++    kicker: "Open source · oh-my-pi and win-mcp-pro",
+     plain: "I rarely work alone. I run several AI agents at once, each in its own lane, and I built the rules and tools that keep them honest.",
+     problem: "One agent forgets, repeats dead ends and states guesses as facts. Several agents do all of that in parallel.",
+     thought: "Treat agents like a team that needs process: a written plan before the first action, one lane per question, a memory everyone reads before starting, and proof before any claim of \"done\".",
+     delivered: "Lanes with plans on disk; a shared memory of over {{n.observations}} recorded observations; an evidence rule; and tools for the gaps: win-mcp-pro (public, agents drive native Windows controls, read-only first), wtrelay (terminal tabs on a phone), and {{n.prs}} merged pull requests to the Oh My Pi coding agent, as an outside contributor.",
+     proof: [
+-      "Over {{n.observations}} observations in the shared memory, counted for this page.",
+       "{{n.prs}} merged pull requests upstream in can1357/oh-my-pi.",
++      "Over {{n.observations}} observations in the shared memory, counted for this page.",
+     ],
+     href: "https://github.com/danzaio/win-mcp-pro",
+     story: "loop",
+--- a/site-src/next/shared/content/pt.mjs
++++ b/site-src/next/shared/content/pt.mjs
+@@ -9,7 +9,7 @@
+   hero: "Software que ninguém consegue abrir. Produto que ninguém construiu ainda. Eu faço funcionar e provo que funciona.",
+   proofs: [
+     { title: "Engenharia reversa", text: "Clientes de jogo lidos até o protocolo e o layout de memória, e que continuam funcionando quando o jogo atualiza." },
+-    { title: "Sistemas em produção", text: "A infraestrutura de mensagens e de afiliados de um negócio de promoções, com milhões de checagens de entrega registradas." },
++    { title: "Sistemas em produção", text: "A infraestrutura de mensagens e de afiliados de um negócio de promoções, com cerca de {{n.checks}} checagens de entrega registradas." },
+     { title: "Direção de agentes", text: "Agentes trabalhando em paralelo, cada um na sua frente, com uma regra de evidência: nada é aceito sem prova." },
+   ],
+   contact: {
+@@ -67,7 +67,7 @@
+   { id: "L6", group: "re", text: "Recuperação de scripts: um fluxo com portões (condutor, investigador, executor e um verificador independente) que recupera módulos Lua compilados e só chama de pronto quando o replay bate." },
+   { id: "L7", group: "re", text: "V Rising: um plugin de cliente com tempo de reação a projéteis e um modo de diagnóstico só de leitura." },
+   { id: "L8", group: "net", case: "c6", text: "Pipeline de contas: um navegador de verdade e um cliente leve que se apresenta do mesmo jeito completam um cadastro protegido de várias telas, com código por e-mail, dois fatores, execução em paralelo e um painel." },
+-  { id: "L9", group: "net", case: "c3", text: "Entrada que se move como gente: câmera e mouse modelados a partir de gravações do cliente real, comparados no protocolo." },
++  { id: "L9", group: "net", case: "c2", text: "Entrada que se move como gente: câmera e mouse modelados a partir de gravações do cliente real, comparados no protocolo." },
+   { id: "L10", group: "net", text: "Medição de transporte: o tráfego criptografado de um cliente oficial medido registro a registro e guardado como referência." },
+   { id: "L11", group: "prod", case: "c7", text: "Monitor de entregas: a promoção chegou mesmo? Entra pelo Telegram, os grupos de WhatsApp são observados, e cada checagem fica salva como entregue, perdida ou desconhecida." },
+   { id: "L12", group: "prod", case: "c8", text: "Sender Lab: um experimento controlado com {{n.engines}} motores de envio, mudando uma variável por vez, para descobrir qual configuração se mantém confiável." },
+@@ -76,7 +76,7 @@
+   { id: "L15", group: "prod", case: "c9", text: "Coletores de preço: primeiro sondar, depois o método mais barato que funciona em cada loja; requisição simples onde dá, navegador de verdade só onde nada mais funciona." },
+   { id: "L16", group: "prod", text: "Um assistente de compras na API oficial do WhatsApp Business, com fila de saída durável e passagem para um atendente." },
+   { id: "L17", group: "prod", text: "Serviço de publicação por navegador: entregas por conta e por grupo, simulação por padrão, uma trava por processo." },
+-  { id: "L18", group: "prod", text: "Lançamentos do app de promoções na web e no Android; a instalação da API caiu de {{n.bundleFrom}} para {{n.bundleTo}}." },
++  { id: "L18", group: "prod", case: "c13", text: "Lançamentos do app de promoções na web e no Android; a instalação da API caiu de {{n.bundleFrom}} para {{n.bundleTo}}." },
+   { id: "L19", group: "agents", case: "c12", text: "A oficina de agentes: frentes em paralelo, planos em disco, regra de evidência e uma memória compartilhada com mais de {{n.observations}} observações registradas." },
+   { id: "L20", group: "agents", case: "c12", href: "https://github.com/danzaio/win-mcp-pro", text: "win-mcp-pro (público): um servidor MCP que deixa agentes operarem controles nativos do Windows, começando só em leitura, com testes que provam as recusas." },
+   { id: "L21", group: "agents", case: "c11", text: "Um servidor MCP de domínio para scripts de jogo, que entrega aos agentes os símbolos reais do SDK, comparação de scripts e diferenças entre patches." },
+@@ -167,23 +167,11 @@
+     plain: "Reconstruí do zero o cliente de um jogo, sem a tela, para ele conversar com o servidor exatamente como o original.",
+     problem: "Falar o protocolo de um cliente de forma nativa exige conhecer cada mensagem, seus campos e o tempo entre elas. Corrigir diferença por diferença não acaba nunca.",
+     thought: "Gravar o cliente real, tratar as gravações como referência e comparar tudo com elas, byte a byte. Se a minha saída difere da referência, quem ganha é a referência.",
+-    delivered: "Um cliente C++ nativo, sem tela, num executável só, portado de uma versão anterior em Python: o mesmo protocolo, scripts, painel e controle. Os testes comparam com vetores gerados a partir da referência. Build incremental rápida, para duas sessões de agentes dividirem a mesma árvore.",
++    delivered: "Um cliente C++ nativo, sem tela, num executável só, portado de uma versão anterior em Python: o mesmo protocolo, scripts, painel e controle. Os testes comparam com vetores gerados a partir da referência. Build incremental rápida, para duas sessões de agentes dividirem a mesma árvore. Câmera e mouse modelados a partir das mesmas gravações.",
+     proof: [
+       "Vetores de referência comparados byte a byte na suíte de testes.",
+       "O tráfego criptografado do cliente oficial medido registro a registro e guardado como referência.",
+-    ],
+-    story: "osrs",
+-  },
+-  {
+-    id: "c3",
+-    title: "Entrada que se move como gente",
+-    kicker: "Modelagem de entrada · câmera e mouse",
+-    plain: "Uma pessoa não mexe a câmera nem o mouse do jeito que um programa mexe. Medi a diferença e fechei.",
+-    problem: "O cliente informa como o usuário se move. Entrada sintética tem um formato que a entrada real não tem.",
+-    thought: "Não adivinhar como é \"humano\". Gravar sessões reais, ver o que as gravações realmente contêm e modelar isso. As gravações mostraram que o giro de câmera chega como arrasto de mouse, não como mensagem de câmera, então era assim que ele tinha que ser produzido.",
+-    delivered: "Giros de câmera como arrastos explícitos, com um estilo por perfil, e uma frente de mouse comparada no protocolo com as gravações.",
+-    proof: [
+-      "Cada mudança foi conferida contra sessões gravadas do cliente oficial, não contra a minha ideia de como uma pessoa se move.",
++      "Câmera e mouse comparados no protocolo com sessões gravadas do cliente oficial.",
+     ],
+     story: "osrs",
+   },
+@@ -232,14 +220,14 @@
+   {
+     id: "c7",
+     title: "A promoção chegou?",
+-    kicker: "Produção · monitoramento de entregas",
++    kicker: "Produção · monitor de entregas no WhatsApp",
+     plain: "Um negócio de promoções posta ofertas em centenas de grupos de WhatsApp. Ninguém sabia dizer quais chegavam de verdade. Agora cada uma é conferida.",
+     problem: "A promoção sai; alguns grupos recebem, outros não, e uma falha silenciosa custa dinheiro. Não havia registro nenhum.",
+     thought: "\"Não vi\" não é o mesmo que \"não chegou\": quem pode estar fora do ar é o observador. Então são três resultados, não dois (entregue, perdida, desconhecida), e um observador fora do ar nunca dispara alarme falso.",
+-    delivered: "Eventos de promoção recebidos do Telegram, comparados com o que os observadores veem nos grupos dentro de uma janela de verificação, cada checagem salva no PostgreSQL. Uma entrega perdida entra numa fila persistente até o alerta ser confirmado. Um painel de operação, e uma segunda interface lançada ao lado da primeira sem reescrever o backend.",
++    delivered: "Um serviço em Node.js e Fastify, com PostgreSQL e painel em React. Eventos de promoção recebidos do Telegram, comparados com o que os observadores veem nos grupos dentro de uma janela de verificação, cada checagem salva. Um observador que cai é percebido na hora e volta sozinho. Uma entrega perdida entra numa fila persistente até o alerta ser confirmado.",
+     proof: [
++      "Cerca de {{n.checks}} checagens de entrega, perto de {{n.delivery}} entregues.",
+       "A janela de uma única promoção cobriu {{n.groups}} grupos.",
+-      "Milhões de checagens de entrega registradas.",
+     ],
+   },
+   {
+@@ -257,15 +245,15 @@
+   },
+   {
+     id: "c9",
+-    title: "Preço de verdade",
+-    kicker: "Comércio · coletores e links de afiliado",
+-    plain: "\"Metade do preço\" muitas vezes é mentira. Para separar promoção real de falsa, primeiro é preciso coletar os preços, e cada loja os protege de um jeito.",
+-    problem: "Sem API. Cada loja mostra ou esconde os preços do seu jeito.",
++    title: "Cada comissão rastreada",
++    kicker: "Produção · pipeline serverless de afiliados",
++    plain: "Um negócio de promoções ganha com links de afiliado. Construí o pipeline serverless que gera os links e rastreia cada comissão, e os coletores que separam promoção real de falsa.",
++    problem: "Amazon, Mercado Livre e Awin têm cada uma seus links e relatórios, e nenhuma loja oferece API de preços. Os totais precisavam bater e continuar auditáveis.",
+     thought: "Sondar antes de construir. Dez minutos de requisições simples mostraram que uma loja entrega o preço promocional em HTML estático e outra bloqueia cliente anônimo tanto nas páginas quanto na API. Então cada fonte recebe o método mais barato que funciona, e navegador só onde nada mais funciona.",
+-    delivered: "Sondas e coletores por loja; e no lado do comércio, um gerador de links serverless e um pipeline de comissões com {{n.networks}} redes de afiliados (Amazon, Mercado Livre e Awin), guardando os dados brutos sem nunca sobrescrever, para qualquer total de comissão ser rastreado até a origem.",
++    delivered: "Um gerador de links serverless e um pipeline de comissões em AWS Lambda, API Gateway, DynamoDB e PostgreSQL, com {{n.networks}} redes de afiliados (Amazon, Mercado Livre e Awin). Os dados brutos ficam guardados sem nunca sobrescrever, para qualquer total de comissão ser rastreado até a origem; relatórios por produto conciliados com os painéis das redes. Ao lado, sondas e coletores por loja.",
+     proof: [
+-      "Links únicos e em lote atrás de um mesmo contrato.",
+       "Todo total de comissão volta até o dado bruto de onde veio.",
++      "Links únicos e em lote atrás de um mesmo contrato.",
+     ],
+   },
+   {
+@@ -294,16 +282,29 @@
+     href: "https://danzaio.github.io/champions/",
+   },
+   {
++    id: "c13",
++    title: "A API que carregava um app",
++    kicker: "Produção · lançamentos do app Expo e da API",
++    plain: "Um app de promoções em Expo, com a API no mesmo monorepo. Liderei os lançamentos do app na web e no Android, e descobri por que o deploy da API pesava {{n.bundleFrom}}.",
++    problem: "A instalação de produção da API saía com {{n.bundleFrom}} e {{n.pkgFrom}} pacotes. O plugin de autenticação do app puxava Expo, React Native e Metro para o servidor por dependências opcionais de peer.",
++    thought: "Corrigir onde o código é publicado, não no workspace inteiro. Desligar a instalação de peers em tudo também cortava o peso, mas deixava {{n.peers}} peers faltando no app, e a árvore nativa do app não dava para testar sem um aparelho. Então só o deploy da API deixa de fora as dependências opcionais, e o app fica intocado.",
++    delivered: "Um deploy da API feito com pnpm deploy --prod --no-optional: {{n.bundleTo}} e {{n.pkgTo}} pacotes, nada de Expo no servidor. A imagem é montada antes e enviada pronta, então o servidor nunca compila nada. Lançamentos do app na web e no Android.",
++    proof: [
++      "O deploy da API foi de {{n.bundleFrom}} para {{n.bundleTo}}, {{n.bundleCut}} menor.",
++      "A instalação enxuta foi conferida carregando os módulos do app e do worker antes de ir para produção.",
++    ],
++  },
++  {
+     id: "c12",
+     title: "A oficina de agentes",
+-    kicker: "Orquestração · ferramentas para agentes",
++    kicker: "Código aberto · oh-my-pi e win-mcp-pro",
+     plain: "Quase nunca trabalho sozinho. Rodo vários agentes de IA ao mesmo tempo, cada um na sua frente, e construí as regras e as ferramentas que mantêm todos honestos.",
+     problem: "Um agente esquece, repete becos sem saída e afirma palpite como fato. Vários agentes fazem tudo isso em paralelo.",
+     thought: "Tratar agentes como um time que precisa de processo: plano escrito antes da primeira ação, uma frente por pergunta, uma memória que todo mundo lê antes de começar, e prova antes de qualquer \"pronto\".",
+     delivered: "Frentes com planos em disco; uma memória compartilhada com mais de {{n.observations}} observações registradas; uma regra de evidência; e ferramentas para as lacunas: win-mcp-pro (público, agentes operando controles nativos do Windows, começando só em leitura), wtrelay (abas do terminal no celular) e {{n.prs}} pull requests aceitos no agente de código Oh My Pi, como colaborador externo.",
+     proof: [
+-      "Mais de {{n.observations}} observações na memória compartilhada, contadas para esta página.",
+       "{{n.prs}} pull requests aceitos no projeto can1357/oh-my-pi.",
++      "Mais de {{n.observations}} observações na memória compartilhada, contadas para esta página.",
+     ],
+     href: "https://github.com/danzaio/win-mcp-pro",
+     story: "loop",
+--- a/site-src/next/shared/content/numbers.mjs
++++ b/site-src/next/shared/content/numbers.mjs
+@@ -17,6 +17,11 @@
+   bundleFrom: { en: "685 MB", pt: "685 MB", value: 685, src: "résumé (#7331, #7356)" },
+   bundleTo: { en: "134 MB", pt: "134 MB", value: 134, src: "résumé (#7331, #7356)" },
+   bundleCut: { en: "80%", pt: "80%", value: 80, src: "derived: 1 - 134/685 = 80.4%" },
++  pkgFrom: { en: "1,040", pt: "1.040", value: 1040, src: "memory #7331 (.pnpm entries, plain --prod deploy)" },
++  pkgTo: { en: "215", pt: "215", value: 215, src: "memory #7331 (.pnpm entries, --no-optional deploy)" },
++  peers: { en: "11", pt: "11", value: 11, src: "memory #7356 (peers missing with autoInstallPeers=false)" },
++  checks: { en: "500k", pt: "500 mil", value: 500000, src: "Dan's LinkedIn copy 2026-12-06 (about 500k checks)" },
++  delivery: { en: "95%", pt: "95%", value: 95, src: "Dan's LinkedIn copy 2026-12-06 (close to 95% delivery)" },
+   notes: { en: "133", pt: "133", value: 133, src: "résumé 2026-12-03" },
+   lines: { en: "66,000", pt: "66 mil", value: 66000, src: "résumé 2026-12-03 (about)" },
+   minutes: { en: "three", pt: "três", value: 3, src: "résumé 2026-12-03 (under three minutes)" },
+--- a/site-src/next/shared/plain.mjs
++++ b/site-src/next/shared/plain.mjs
+@@ -81,7 +81,8 @@
+ export function headHTML({ title, description, lang, altHref, base, css = [], preload = [], site = null }) {
+   const url = site && (lang === "en" ? site : `${site}pt-br/`), og = site && `${site}assets/site/og.png`;
+   const index = site
+-    ? `<link rel="canonical" href="${esc(url)}">
++    ? `<meta name="robots" content="index, follow">
++<link rel="canonical" href="${esc(url)}">
+ <link rel="alternate" hreflang="en" href="${esc(site)}">
+ <link rel="alternate" hreflang="pt-BR" href="${esc(site)}pt-br/">
+ <link rel="alternate" hreflang="x-default" href="${esc(site)}">
+--- a/site-src/next/slab/copy.en.mjs
++++ b/site-src/next/slab/copy.en.mjs
+@@ -5,8 +5,8 @@
+ export const allowDigits = [`${P}notif.title`, `${P}prices[0]`, `${P}prices[1]`, `${P}prices[2]`, `${P}drops[0]`, `${P}drops[1]`, `${P}drops[2]`,
+   "slab/copy.en.year", ...[0, 1, 2, 3, 4].map((i) => `slab/copy.en.reel[${i}].id`)]; // labels and ids, not claims
+ export const copy = {
+-  title: "Daniel Monteiro | Open it. Build it. Prove it.",
+-  description: "Software nobody can open, products nobody has built yet. Daniel Monteiro makes them work, then proves it. Watch a real job run.",
++  title: "Daniel Monteiro | Tech Lead / Full-Stack Engineer (Node.js, TypeScript, AWS)",
++  description: "Daniel Monteiro, tech lead and full-stack engineer: WhatsApp delivery monitoring, serverless affiliate pipelines on AWS, app releases and open source, each with its proof.",
+   year: "Portfolio 2026",
+   index: "Index",
+   contact: "Contact",
+@@ -19,17 +19,17 @@
+   hero: {
+     slugA: "Daniel Monteiro", slugB: "Tech Lead / Full-Stack Engineer",
+     w1: "Open it.", w2: "Build it.", w3: "Prove it.",
+-    sub: "I'm Daniel Monteiro, a tech lead. I open software nobody can read, build the products that run on top of it, and direct a team of AI agents with one rule: nothing counts until it is proven.",
+-    cta1: "Watch a job run", cta2: "Send me the problem",
+-    meta: [["Open", "Game clients, read down to the wire and the memory layout"], ["Build", "Messaging and affiliate systems for a deals business"], ["Prove", "Agent lanes where no claim lands without evidence"]],
++    sub: "I'm Daniel Monteiro, a tech lead and full-stack engineer on TypeScript, Node.js, AWS and React. I build production systems end to end and run AI agents with one rule: nothing counts until it is proven.",
++    cta1: "Watch a job run", cta2: "Email me", linkedin: "LinkedIn",
++    meta: [["Open", "Open source: {{n.prs}} merged PRs on oh-my-pi, and win-mcp-pro"], ["Build", "WhatsApp delivery and serverless affiliate systems on Node.js and AWS"], ["Prove", "Agent lanes where no claim lands without evidence"]],
+     reel: "Now showing",
+   },
+   reel: [
+-    { id: "c1", n: "{{n.sitesMatched}}", cap: "code sites found again after one game update", title: "Patch day", kicker: "Reverse engineering · Path of Exile 2", tone: "lime" },
+-    { id: "c5", n: "{{n.fieldOffsets}}", cap: "field offsets mapped by {{n.lanes}} agent lanes", title: "Eight lanes, one binary", kicker: "Agentic analysis · MapleStory Worlds", tone: "lilac" },
+-    { id: "c7", n: "{{n.groups}}", cap: "WhatsApp groups checked in one promotion window", title: "Did the promotion arrive?", kicker: "Production · delivery monitoring", tone: "orange" },
+-    { id: "c10", n: "{{n.notes}}", cap: "meeting notes out of an app with no export, in under {{n.minutes}} minutes", title: "The app with no API", kicker: "Desktop automation", tone: "paper" },
+-    { id: "c12", n: "{{n.observations}}", cap: "notes in the shared memory my agents read before any work", title: "The agent shop", kicker: "Orchestration · tools for agents", tone: "ink" },
++    { id: "c7", n: "{{n.checks}}", cap: "WhatsApp delivery checks, close to {{n.delivery}} delivered", title: "Delivery monitor", kicker: "Node.js · Fastify · PostgreSQL · React", tone: "lime" },
++    { id: "c9", n: "AWS", cap: "serverless affiliate pipeline on Lambda, API Gateway and DynamoDB, every commission traced", title: "Affiliate pipeline", kicker: "Amazon · Mercado Livre · Awin", tone: "lilac" },
++    { id: "c13", n: "{{n.bundleCut}}", cap: "smaller API deploy for an Expo app: {{n.bundleFrom}} down to {{n.bundleTo}}", title: "Expo app releases", kicker: "Expo · React Native · pnpm", tone: "orange" },
++    { id: "c12", n: "{{n.prs}}", cap: "merged pull requests on can1357/oh-my-pi, a terminal AI agent", title: "Upstream open source", kicker: "Open source · oh-my-pi", tone: "paper" },
++    { id: "c12", n: "MCP", cap: "server that lets AI agents drive Windows apps, read-only first", title: "win-mcp-pro", kicker: "Open source · Python · MCP", tone: "ink" },
+   ],
+   loop: {
+     label: "How I work",
+@@ -75,16 +75,16 @@
+     front: {
+       c1: ["{{n.sitesMatched}}", "code sites re-matched after one game update"],
+       c2: ["Byte for byte", "a headless client checked against recordings of the real one"],
+-      c3: ["Wire to wire", "camera and mouse rebuilt from recorded sessions"],
++      c13: ["{{n.bundleCut}}", "smaller API deploy, {{n.bundleFrom}} down to {{n.bundleTo}}"],
+       c4: ["Closed in writing", "the standard route proved shut, then a second route found"],
+       c5: ["{{n.fieldOffsets}}", "field offsets from {{n.lanes}} agent lanes on one pinned build"],
+       c6: ["{{n.runOk}} of {{n.runTotal}}", "sign-ups finished in one production run"],
+-      c7: ["{{n.groups}}", "WhatsApp groups checked in one promotion window"],
++      c7: ["{{n.checks}}", "WhatsApp delivery checks, close to {{n.delivery}} delivered"],
+       c8: ["{{n.engines}} engines", "behind one contract, one variable changed at a time"],
+-      c9: ["{{n.networks}} networks", "of affiliate links, every commission traced to its payload"],
++      c9: ["{{n.networks}} networks", "of affiliate links on AWS Lambda, every commission traced"],
+       c10: ["{{n.notes}} notes", "out of an app with no export, in under {{n.minutes}} minutes"],
+       c11: ["{{n.champions}}", "champions on one prediction engine with {{n.tiers}} confidence tiers"],
+-      c12: ["{{n.prs}}", "merged upstream pull requests, and the tools that keep my agents honest"],
++      c12: ["{{n.prs}}", "merged pull requests on can1357/oh-my-pi, plus win-mcp-pro"],
+     },
+   },
+   stories: {
+@@ -97,7 +97,7 @@
+   ask: {
+     label: "Contact",
+     title: "Send me the problem.",
+-    lead: "Write it the way you would ask it. From there it runs like the job above: plan, lanes, proof.",
++    lead: "Write it the way you would ask it. From there it runs like the job above: plan, lanes, proof.", reach: "Available for remote work (UTC−3, overlapping US hours). Or write directly:", email: "Email",
+     field: "Your question",
+     placeholder: "What should work that doesn't yet?",
+     go: "Copy it and open GitHub",
+--- a/site-src/next/slab/copy.pt.mjs
++++ b/site-src/next/slab/copy.pt.mjs
+@@ -4,8 +4,8 @@
+ export const allowDigits = [`${P}notif.title`, `${P}prices[0]`, `${P}prices[1]`, `${P}prices[2]`, `${P}drops[0]`, `${P}drops[1]`, `${P}drops[2]`,
+   "slab/copy.pt.year", ...[0, 1, 2, 3, 4].map((i) => `slab/copy.pt.reel[${i}].id`)]; // rótulos e ids, não afirmações
+ export const copy = {
+-  title: "Daniel Monteiro | Abro. Construo. Provo.",
+-  description: "Software que ninguém consegue abrir, produto que ninguém fez ainda. Daniel Monteiro faz funcionar e prova. Veja um trabalho real rodando.",
++  title: "Daniel Monteiro | Tech Lead / Engenheiro Full-Stack (Node.js, TypeScript, AWS)",
++  description: "Daniel Monteiro, tech lead e engenheiro full-stack: monitor de entregas no WhatsApp, pipeline serverless de afiliados na AWS, lançamentos de app e código aberto, cada um com a sua prova.",
+   year: "Portfólio 2026",
+   index: "Índice",
+   contact: "Contato",
+@@ -18,17 +18,17 @@
+   hero: {
+     slugA: "Daniel Monteiro", slugB: "Tech Lead / Engenheiro Full-Stack",
+     w1: "Abro.", w2: "Construo.", w3: "Provo.",
+-    sub: "Sou o Daniel Monteiro, tech lead. Abro software que ninguém consegue ler, construo os produtos que rodam em cima dele e dirijo um time de agentes de IA com uma regra: nada vale até ser provado.",
+-    cta1: "Ver um trabalho rodando", cta2: "Me manda o problema",
+-    meta: [["Abro", "Clientes de jogo lidos até o protocolo e o layout de memória"], ["Construo", "Sistemas de mensagens e afiliados de um negócio de ofertas"], ["Provo", "Frentes de agentes onde nada entra sem evidência"]],
++    sub: "Sou o Daniel Monteiro, tech lead e engenheiro full-stack em TypeScript, Node.js, AWS e React. Construo sistemas de produção de ponta a ponta e dirijo agentes de IA com uma regra: nada vale até ser provado.",
++    cta1: "Ver um trabalho rodando", cta2: "Me mande um e-mail", linkedin: "LinkedIn",
++    meta: [["Abro", "Código aberto: {{n.prs}} PRs aceitos no oh-my-pi, e o win-mcp-pro"], ["Construo", "Entregas no WhatsApp e afiliados serverless em Node.js e AWS"], ["Provo", "Frentes de agentes onde nada entra sem evidência"]],
+     reel: "Em cartaz",
+   },
+   reel: [
+-    { id: "c1", n: "{{n.sitesMatched}}", cap: "pontos do código achados de novo depois de uma atualização do jogo", title: "Dia de patch", kicker: "Engenharia reversa · Path of Exile 2", tone: "lime" },
+-    { id: "c5", n: "{{n.fieldOffsets}}", cap: "offsets de campo mapeados por {{n.lanes}} frentes de agentes", title: "Oito frentes, um binário", kicker: "Análise com agentes · MapleStory Worlds", tone: "lilac" },
+-    { id: "c7", n: "{{n.groups}}", cap: "grupos de WhatsApp checados numa janela de promoção", title: "A promoção chegou?", kicker: "Produção · monitoramento de entrega", tone: "orange" },
+-    { id: "c10", n: "{{n.notes}}", cap: "notas de reunião tiradas de um app sem exportação, em menos de {{n.minutes}} minutos", title: "O app sem API", kicker: "Automação desktop", tone: "paper" },
+-    { id: "c12", n: "{{n.observations}}", cap: "notas na memória compartilhada que meus agentes leem antes de qualquer trabalho", title: "A oficina de agentes", kicker: "Orquestração · ferramentas para agentes", tone: "ink" },
++    { id: "c7", n: "{{n.checks}}", cap: "checagens de entrega no WhatsApp, perto de {{n.delivery}} entregues", title: "Monitor de entregas", kicker: "Node.js · Fastify · PostgreSQL · React", tone: "lime" },
++    { id: "c9", n: "AWS", cap: "pipeline serverless de afiliados em Lambda, API Gateway e DynamoDB, cada comissão rastreada", title: "Pipeline de afiliados", kicker: "Amazon · Mercado Livre · Awin", tone: "lilac" },
++    { id: "c13", n: "{{n.bundleCut}}", cap: "menor no deploy da API de um app Expo: de {{n.bundleFrom}} para {{n.bundleTo}}", title: "Lançamentos do app Expo", kicker: "Expo · React Native · pnpm", tone: "orange" },
++    { id: "c12", n: "{{n.prs}}", cap: "pull requests aceitos no can1357/oh-my-pi, um agente de IA de terminal", title: "Código aberto upstream", kicker: "Código aberto · oh-my-pi", tone: "paper" },
++    { id: "c12", n: "MCP", cap: "servidor que deixa agentes de IA operarem apps do Windows, começando só em leitura", title: "win-mcp-pro", kicker: "Código aberto · Python · MCP", tone: "ink" },
+   ],
+   loop: {
+     label: "Como eu trabalho",
+@@ -73,16 +73,16 @@
+     front: {
+       c1: ["{{n.sitesMatched}}", "pontos do código achados de novo depois de uma atualização do jogo"],
+       c2: ["Byte a byte", "um cliente sem tela conferido com gravações do original"],
+-      c3: ["Fio a fio", "câmera e mouse refeitos a partir de sessões gravadas"],
++      c13: ["{{n.bundleCut}}", "menor no deploy da API, de {{n.bundleFrom}} para {{n.bundleTo}}"],
+       c4: ["Fechado por escrito", "o caminho padrão provado fechado, e um segundo caminho achado"],
+       c5: ["{{n.fieldOffsets}}", "offsets de campo de {{n.lanes}} frentes de agentes num build fixado"],
+       c6: ["{{n.runOk}} de {{n.runTotal}}", "cadastros concluídos numa rodada em produção"],
+-      c7: ["{{n.groups}}", "grupos de WhatsApp checados numa janela de promoção"],
++      c7: ["{{n.checks}}", "checagens de entrega no WhatsApp, perto de {{n.delivery}} entregues"],
+       c8: ["{{n.engines}} engines", "atrás de um contrato, uma variável mudada por vez"],
+-      c9: ["{{n.networks}} redes", "de links de afiliado, cada comissão rastreada até a origem"],
++      c9: ["{{n.networks}} redes", "de links de afiliado em AWS Lambda, cada comissão rastreada"],
+       c10: ["{{n.notes}} notas", "tiradas de um app sem exportação, em menos de {{n.minutes}} minutos"],
+       c11: ["{{n.champions}}", "campeões num motor de predição com {{n.tiers}} níveis de confiança"],
+-      c12: ["{{n.prs}}", "pull requests aceitos no projeto original, e as ferramentas que mantêm meus agentes honestos"],
++      c12: ["{{n.prs}}", "pull requests aceitos no can1357/oh-my-pi, e o win-mcp-pro"],
+     },
+   },
+   stories: {
+@@ -95,7 +95,7 @@
+   ask: {
+     label: "Contato",
+     title: "Me manda o problema.",
+-    lead: "Escreve do jeito que você perguntaria. Daí roda igual ao trabalho lá em cima: plano, frentes, prova.",
++    lead: "Escreve do jeito que você perguntaria. Daí roda igual ao trabalho lá em cima: plano, frentes, prova.", reach: "Disponível para trabalho remoto (UTC−3, com horário em comum com os EUA). Ou escreva direto:", email: "E-mail",
+     field: "Sua pergunta",
+     placeholder: "O que devia funcionar e ainda não funciona?",
+     go: "Copiar e abrir o GitHub",
+--- a/site-src/next/slab/yard.mjs
++++ b/site-src/next/slab/yard.mjs
+@@ -10,8 +10,8 @@
+ 
+ export const N = 12;
+ /** Reading order of the yard (DOM order): two rows of headliners, then the six others. */
+-export const ORDER = ["c7", "c9", "c10", "c1", "c5", "c12", "c2", "c3", "c4", "c6", "c8", "c11"];
+-export const BIG = new Set(["c7", "c9", "c10", "c1", "c5", "c12"]);
++export const ORDER = ["c7", "c9", "c13", "c12", "c10", "c1", "c5", "c2", "c4", "c6", "c8", "c11"];
++export const BIG = new Set(["c7", "c9", "c13", "c12", "c10", "c1"]);
+ /** Slab sizes (design px) in the world, as in style.css (.case / .case.big; headliners 264 tall in motion, room for
+  *  the live strip). The phone's runway (port) has taller headliners: their words are set larger so its close-ups read
+  *  (T11; style.css .yard[data-mode="port"] .case.big). */
+@@ -32,7 +32,7 @@
+ export const LIFT = { land: 120, port: 120 + (PH - CELL.big[1]) / 2 };
+ /** The headliners stand up one after another in this order: c12 first (the case job.run belongs to), then back along
+  *  the middle row and forward along the top one. */
+-export const RISE_ORDER = ["c12", "c5", "c1", "c7", "c9", "c10"];
++export const RISE_ORDER = ["c12", "c10", "c1", "c13", "c9", "c7"];
+ /** Headliner j's rise, in t. */
+ export const riseWin = (j) => [0.14 + 0.12 * j, 0.3 + 0.12 * j];
+ /** The other slabs drop in reading order while the camera flies in: slab k of the 11 across this window. */
+@@ -41,7 +41,7 @@
+ const C12_IN = [-0.14, -0.08];
+ /** Lines between cases the content links: the four "How it went" cases in a ring (STORIES config; c1/c4 also share
+  *  "Reverse engineering"), c2-c3 (both tell the Old School RuneScape story), c6-c10 (both automation). */
+-export const LINKS = [["c1", "c2"], ["c2", "c5"], ["c5", "c4"], ["c4", "c1"], ["c2", "c3"], ["c6", "c10"]];
++export const LINKS = [["c1", "c2"], ["c2", "c5"], ["c5", "c4"], ["c4", "c1"], ["c7", "c8"], ["c6", "c10"]];
+ export const linkWin = (k) => [0.04 + 0.02 * k, 0.14 + 0.02 * k];
+ 
+ const S = (x, y, z, rx = 0, ry = 0, s = 1, o = 1) => ({ x, y, z, rx, ry, s, o });
+--- a/site-src/next/slab/sections.mjs
++++ b/site-src/next/slab/sections.mjs
+@@ -7,7 +7,7 @@
+ const cid = (id) => `C${pad(+id.slice(1))}`;
+ /** The four logbooks of 03 How it went, in order, with the case each one belongs to and the steps that closed a route. */
+ export const STORIES = { order: ["poe2", "osrs", "msw", "sealed"], cases: { poe2: "c1", osrs: "c2", msw: "c5", sealed: "c4" }, closed: { poe2: [1], sealed: [1] } };
+-const TONE = { c7: "lime", c9: "ink", c10: "lilac", c1: "ink", c5: "orange", c12: "lime" };
++const TONE = { c7: "orange", c9: "ink", c13: "lime", c12: "lime", c10: "lilac", c1: "ink" };
+ const SIDES = `<i class="sd sr"></i><i class="sd sl"></i><i class="sd st"></i><i class="sd sm"></i>`;
+ 
+ /** A headliner's live strip (motion only, aria-hidden: the back and the case file say the same): a bar that fills while
+@@ -102,7 +102,7 @@
+ }
+ 
+ /** 04 Contact: the textarea and the GitHub link in the text column; the idea slab on the stage echoes what is typed. */
+-export function contactHTML(k, I, GITHUB) {
++export function contactHTML(k, I, GITHUB, EMAIL, LINKEDIN) {
+   const A = k.ask;
+   const slab = (cls, w, h, d, front) => `<div class="obj ${cls}" style="--w:${w}px;--h:${h}px;--d:${d}px"><div class="sb"><div class="f fr">${front}</div><div class="f bk"></div>${SIDES}</div></div>`;
+   return `<section class="contact sc" id="contact" aria-labelledby="contact-h">
+@@ -115,6 +115,7 @@
+         <label class="ask-l" for="ask-q">${e(A.field)}</label>
+         <textarea class="ask-in" id="ask-q" rows="3" maxlength="1200" placeholder="${e(A.placeholder)}" data-ask-in></textarea>
+         <div class="ask-row"><a class="btn btn-lime" href="${GITHUB}" target="_blank" rel="noopener" data-ask-go>${e(A.go)}${I.ur}</a><p class="ask-msg" role="status" aria-live="polite" data-copied="${e(A.copied)}" data-nocopy="${e(A.nocopy)}"></p></div>
++        <p class="ask-lead">${e(A.reach)} <a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></p>
+       </div>
+       <div class="stage-col">
+         <div class="stage ask-stage cm" data-ask-stage aria-hidden="true">
+@@ -133,9 +134,9 @@
+ /** The case-file dialog (filled from .cf-src by yard.js). */
+ export const dialogHTML = (k, I) => `<dialog class="cf" aria-labelledby="cf-t"><div class="cf-box"><button class="cf-x" type="button" data-cf-close aria-label="${e(k.cases.close)}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="cf-in" data-cf-in></div></div></dialog>`;
+ 
+-export function footHTML(k, I, GITHUB, CBAR) {
++export function footHTML(k, I, GITHUB, CBAR, EMAIL, LINKEDIN) {
+   return `<footer class="end shell">
+   <div class="slug">${I.reg}<span class="num">05</span><span class="lbl">${e(k.ask.foot)}</span><i class="rule" aria-hidden="true"></i>${CBAR}</div>
+-  <div class="end-row"><a class="btn btn-lime" href="${GITHUB}" rel="noopener" target="_blank">github.com/danzaio${I.ur}</a><a class="btn btn-line" href="#top">${e(k.ui.top)}${I.up}</a></div>
++  <div class="end-row"><a class="btn btn-lime" href="mailto:${EMAIL}">${EMAIL}</a><a class="btn btn-line" href="${LINKEDIN}" rel="noopener" target="_blank">LinkedIn${I.ur}</a><a class="btn btn-line" href="${GITHUB}" rel="noopener" target="_blank">github.com/danzaio${I.ur}</a><a class="btn btn-line" href="#top">${e(k.ui.top)}${I.up}</a></div>
+ </footer>`;
+ }
+--- a/site-src/next/slab/page.mjs
++++ b/site-src/next/slab/page.mjs
+@@ -12,6 +12,7 @@
+ const deepFill = (v, lang) => typeof v === "string" ? fill(v, lang) : Array.isArray(v) ? v.map((x) => deepFill(x, lang)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([a, b]) => [a, deepFill(b, lang)])) : v;
+ const pad = (n) => String(n).padStart(2, "0");
+ const GITHUB = "https://github.com/danzaio";
++const EMAIL = "danielvmonteirodev@gmail.com", LINKEDIN = "https://www.linkedin.com/in/danzaio";
+ // The real case c9 (Prices that are real), as each lane writes it. Code is not translated.
+ const CODE = [
+   ["collectors/storeA.ts", "const html = await get(url)", "price = parse(html)"],
+@@ -104,7 +105,7 @@
+     <button class="kbd" type="button" data-palette aria-label="${e(u.palette)}">Ctrl K</button>
+     <a class="lang" href="${e(altHref)}" hreflang="${lang === "en" ? "pt-BR" : "en"}" aria-label="${e(u.lang)}">${lang === "en" ? "PT-BR" : "EN"}</a>
+     <button class="theme" type="button" data-theme-toggle aria-label="${e(u.theme)}">${I.moon}</button>
+-    <a class="btn btn-lime btn-sm" href="${GITHUB}" rel="noopener" target="_blank">${e(k.contact)}${I.ur}</a>
++    <a class="btn btn-lime btn-sm" href="mailto:${EMAIL}">${e(k.contact)}${I.ur}</a>
+   </div>
+ </header>
+ <main id="main">
+@@ -132,7 +133,7 @@
+       </div>
+       <div class="hero-low">
+         <p class="hero-sub">${e(H.sub)}</p>
+-        <div class="hero-cta"><a class="btn btn-ink" href="#loop">${e(H.cta1)}${I.ur}</a><a class="btn btn-line" href="${GITHUB}" rel="noopener" target="_blank">${e(H.cta2)}</a></div>
++        <div class="hero-cta"><a class="btn btn-ink" href="#loop">${e(H.cta1)}${I.ur}</a><a class="btn btn-line" href="mailto:${EMAIL}">${e(H.cta2)}</a><a class="btn btn-line" href="${LINKEDIN}" rel="noopener" target="_blank">${e(H.linkedin)}</a></div>
+       </div>
+     </div>
+     <div class="hero-foot">${H.meta.map(([a, b]) => `<dl><dt>${e(a)}</dt><dd>${e(b)}</dd></dl>`).join("")}<a class="hero-scroll" href="#loop">${I.reg}<span>${e(u.scroll)}</span></a></div>
+@@ -165,15 +166,15 @@
+ 
+ ${storiesHTML(k, c, I)}
+ 
+-${contactHTML(k, I, GITHUB)}
++${contactHTML(k, I, GITHUB, EMAIL, LINKEDIN)}
+ </div>
+ 
+-${footHTML(k, I, GITHUB, CBAR)}
++${footHTML(k, I, GITHUB, CBAR, EMAIL, LINKEDIN)}
+ </main>
+ ${flyer(L)}
+ ${dialogHTML(k, I)}
+ 
+-<nav class="dock" aria-label="${lang === "en" ? "Sections" : "Seções"}">${k.nav.map(([h, t], i) => `<a href="${h}" data-nav="${h.slice(1)}"><b>${pad(i)}</b><span>${e(t)}</span></a>`).join("")}<a class="dock-go" href="${GITHUB}" rel="noopener" target="_blank">${e(k.contact)}${I.ur}</a></nav>
++<nav class="dock" aria-label="${lang === "en" ? "Sections" : "Seções"}">${k.nav.map(([h, t], i) => `<a href="${h}" data-nav="${h.slice(1)}"><b>${pad(i)}</b><span>${e(t)}</span></a>`).join("")}<a class="dock-go" href="mailto:${EMAIL}">${e(k.contact)}${I.ur}</a></nav>
+ <a class="to-top" href="#top" aria-label="${e(u.top)}">${I.up}</a>
+ 
+ <div class="palette" hidden role="dialog" aria-modal="true" aria-label="${e(u.palette)}">
