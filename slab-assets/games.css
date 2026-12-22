@@ -1,0 +1,18 @@
+/* Games plate: Squeegee Saturday / Passa o Rodo and Floripa Theft Auto. Uses the tokens from style.css. */
+.games{position:relative;z-index:2;background:var(--paper);padding:clamp(64px,10vh,120px) 0 clamp(72px,11vh,130px)}
+.games .sc-title{margin-top:22px}
+.gm-lead{margin-top:14px;max-width:52ch;color:var(--muted);text-wrap:pretty}
+.gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,3.4vw,48px);margin-top:clamp(28px,5vh,48px)}
+.gm{display:flex;flex-direction:column;background:var(--surface);border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--lime)}
+.gm-shot{aspect-ratio:16/9;overflow:hidden;border-bottom:1.5px solid var(--ink);background:var(--paper-deep)}
+.gm-shot img{display:block;width:100%;height:100%;object-fit:cover}
+.gm-body{display:flex;flex:1;flex-direction:column;gap:14px;padding:clamp(18px,2.4vw,30px)}
+.gm-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:600 .7rem/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gm-k b{padding:4px 8px;background:#151612;color:#c9ff2f}
+.gm-t{font:800 clamp(1.8rem,2.8vw,2.6rem)/.98 var(--font-display);letter-spacing:-.04em;text-wrap:balance}
+.gm-p{max-width:56ch;font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.5;text-wrap:pretty}
+.gm-dl{padding-top:14px;border-top:1px solid var(--line-soft)}
+.gm-dl dt{margin-bottom:4px;font:600 .68rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gm-dl dd{line-height:1.45}
+.gm-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.gm-links .btn{height:48px}
