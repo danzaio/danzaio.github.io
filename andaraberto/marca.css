@@ -1,0 +1,14 @@
+/* A interface também fica marcada. Cada mídia e o canvas têm marca própria. */
+body::after, dialog[open]::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:url("./site/marca/diagonal.png") center / clamp(176px,22vw,352px) auto repeat;
+  opacity:.33;
+  pointer-events:none;
+  user-select:none;
+}
+dialog[open]::after { position:absolute }
+/* As imagens, o filme e a maquete já trazem o mesmo padrão nos pixels. */
+main:not([inert]) #palco, .tela, #trailer { position:relative; z-index:11 }
