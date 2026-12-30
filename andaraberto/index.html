@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Andar Aberto | Visite o imóvel na planta em 3D</title>
+  <meta name="description" content="Da planta à visita em 3D. Explore os andares, entre na sala e veja como a luz muda ao longo do dia. Uma demonstração do Andar Aberto em Jurerê.">
+  <meta name="theme-color" content="#0c1a21">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Andar Aberto">
+  <meta property="og:url" content="https://danzaio.github.io/andaraberto/">
+  <meta property="og:title" content="Andar Aberto | Visite o imóvel na planta em 3D">
+  <meta property="og:description" content="Escolha o andar, entre na sala e mude a hora do dia. Assista ao filme de 36 segundos ou explore a maquete no navegador.">
+  <meta property="og:image" content="https://danzaio.github.io/andaraberto/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Meraki Allure ao anoitecer na maquete do Andar Aberto">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://danzaio.github.io/andaraberto/">
+  <link rel="icon" href="./site/marca/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./site/marca/icone-180.png">
+  <link rel="preload" href="./site/fontes/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./site/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./pagina.css">
+  <script src="./pagina.js" defer></script>
+</head>
+<body>
+  <svg class="icones" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="seta" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></symbol>
+    <symbol id="lua" viewBox="0 0 24 24"><path d="M21 14a9.7 9.7 0 0 1-11-11 9.4 9.4 0 1 0 11 11Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke-width="1.5"/></symbol>
+  </svg>
+  <a class="pular" href="#visitar">Pular para a visita</a>
+  <main>
+    <section class="abertura" id="inicio" aria-labelledby="titulo">
+      <div class="paisagem">
+        <img id="fachada" src="./luz-do-dia/1060.webp" alt="Fachada do Meraki Allure na maquete, em Jurerê" fetchpriority="high" width="1920" height="1344">
+      </div>
+      <header class="largura">
+        <a href="#inicio" class="marca"><img src="./site/marca/logo-deitado-escuro.svg" alt="Andar Aberto" width="944" height="250"></a>
+        <nav aria-label="Principal">
+          <a href="#experiencia">A experiência</a>
+          <a href="#trailer">Filme</a>
+          <a href="#contato">Para imobiliárias</a>
+        </nav>
+        <a class="falar" href="https://www.instagram.com/andaraberto/" target="_blank" rel="noopener">Fale com a gente <svg aria-hidden="true"><use href="#seta"/></svg></a>
+      </header>
+      <div class="chamada largura">
+        <p class="etiqueta">Maquete interativa em 3D</p>
+        <h1 id="titulo">Visite antes<br>da obra<span>.</span></h1>
+        <p class="intro">Escolha o andar, entre no apartamento e veja onde o sol bate em cada hora do dia.</p>
+        <div class="acoes">
+          <a class="botao" id="visitar" href="./ver.html?p=meraki&amp;t=1060&amp;andar=3&amp;janela=0">Explorar em 3D <svg aria-hidden="true"><use href="#seta"/></svg></a>
+          <a class="assistir" href="#trailer"><svg aria-hidden="true"><use href="#play"/></svg> Ver filme <small>0:36</small></a>
+        </div>
+      </div>
+      <div class="rodape-cena largura">
+        <div class="local">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+          <div><strong>Meraki Allure</strong><span>Jurerê, Florianópolis</span></div>
+        </div>
+        <div class="horario" hidden>
+          <label for="hora">Arraste para mudar a luz</label>
+          <div class="controle">
+            <svg aria-hidden="true"><use href="#sol"/></svg>
+            <div class="linha"><input type="range" id="hora" min="960" max="1080" step="5" value="1060" aria-valuetext="17:40"></div>
+            <svg aria-hidden="true"><use href="#lua"/></svg>
+          </div>
+          <output for="hora">17:40</output>
+        </div>
+      </div>
+    </section>
+
+    <section class="experiencia" id="experiencia" aria-labelledby="titulo-demo">
+      <div class="largura">
+        <p class="etiqueta">Dentro da maquete</p>
+        <div class="dupla">
+          <h2 id="titulo-demo">Da planta à janela<span>.</span></h2>
+          <a class="link" href="./ver.html?p=meraki&amp;tour=1">Começar visita guiada <svg aria-hidden="true"><use href="#seta"/></svg></a>
+        </div>
+        <div class="amostra">
+          <div class="cenas">
+            <a href="./ver.html?p=meraki&amp;v=andar&amp;andar=3&amp;janela=0&amp;t=820&amp;corte=40" data-tela="andar">
+              <strong>Como é o 4º andar?</strong>
+              <span>Abra o andar em corte e veja como os ambientes se conectam.</span>
+              <svg aria-hidden="true"><use href="#seta"/></svg>
+            </a>
+            <a href="./ver.html?p=meraki&amp;v=janela&amp;andar=3&amp;janela=0&amp;t=990" data-tela="sala" class="atual">
+              <strong>A sala pega sol à tarde?</strong>
+              <span>Entre na sala às 16h30. Mude a data e a hora ou simule a chuva com vento.</span>
+              <svg aria-hidden="true"><use href="#seta"/></svg>
+            </a>
+            <a href="./ver.html?p=meraki&amp;v=piscina&amp;andar=3&amp;t=610" data-tela="cobertura">
+              <strong>E a cobertura?</strong>
+              <span>Suba até a piscina e passe para a área gourmet.</span>
+              <svg aria-hidden="true"><use href="#seta"/></svg>
+            </a>
+          </div>
+          <a class="tela" href="./ver.html?p=meraki&amp;v=janela&amp;andar=3&amp;janela=0&amp;t=990">
+            <img src="./sala.webp" width="1920" height="1080" alt="Abrir a sala na maquete 3D" loading="lazy">
+          </a>
+        </div>
+        <p class="nota">Estudo independente do Andar Aberto sobre o Meraki Allure by Atrinca, sem vínculo com a incorporadora. Planta, vistas e entorno ilustrativos. As estimativas de sol e chuva desconsideram obstáculos externos.</p>
+      </div>
+    </section>
+
+    <section class="filme largura" aria-labelledby="titulo-filme">
+      <p class="etiqueta">Filme de apresentação</p>
+      <div class="dupla">
+        <h2 id="titulo-filme">A visita em 36 segundos<span>.</span></h2>
+        <a class="link" href="./site/filme/andar-aberto.mp4" download="Andar-Aberto-1080p.mp4">Baixar em Full HD
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14l-6-6m6 6 6-6M3 17v4h18v-4"/></svg>
+        </a>
+      </div>
+      <div id="trailer">
+      <video id="trailer-andar" controls playsinline preload="none" poster="./site/filme/andar-aberto-capa.webp" width="1920" height="1080" aria-label="Demonstração do Andar Aberto, com música e sem locução">
+        <source src="./site/filme/andar-aberto-720p.mp4" type="video/mp4" media="(max-width: 900px)">
+        <source src="./site/filme/andar-aberto.mp4" type="video/mp4">
+        <a href="./site/filme/andar-aberto-720p.mp4">Abrir vídeo</a>
+      </video>
+      </div>
+      <a class="leve" href="./site/filme/andar-aberto-720p.mp4" download="Andar-Aberto-720p.mp4">Baixar versão leve para WhatsApp · 9,4 MB</a>
+    </section>
+
+    <section id="contato" aria-labelledby="titulo-contato">
+      <div class="largura contato">
+        <div>
+          <p class="etiqueta">Para imobiliárias e incorporadoras</p>
+          <h2 id="titulo-contato">Seu próximo<br>lançamento<span>.</span></h2>
+        </div>
+        <div>
+          <p>Transformamos a planta do seu empreendimento em uma visita 3D que o corretor pode apresentar no plantão ou enviar por WhatsApp. O comprador abre o link no celular ou no computador, sem instalar um aplicativo.</p>
+          <p>Também produzimos filmes para divulgação e passeios em 360° para óculos de realidade virtual (VR), sob encomenda.</p>
+          <a class="botao" href="https://www.instagram.com/andaraberto/" target="_blank" rel="noopener">Conversar no Instagram <svg aria-hidden="true"><use href="#seta"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="largura">
+    <a href="#inicio" class="marca"><img src="./site/marca/logo-deitado-escuro.svg" width="944" height="250" alt="Andar Aberto"></a>
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </footer>
+</body>
+</html>

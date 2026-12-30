@@ -1,0 +1,28 @@
+/* Andar Aberto: fontes, cores e medidas. O viewer pode importar este arquivo. */
+@font-face { font-family: "AA Display"; src: url("./site/fontes/big-shoulders-display.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "AA Texto"; src: url("./site/fontes/archivo.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "AA Cota"; src: url("./site/fontes/plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --noite: #0c1a21;
+  --noite-2: #132730;
+  --mar: #1f4a55;
+  --gesso: #e7e8e2;
+  --folha: #f6f6f2;
+  --grafite: #4c5f66;
+  --nevoa: #a9b8bc;
+  --linha: rgb(12 26 33 / .16);
+  --linha-escura: rgb(246 246 242 / .16);
+  --corte: #f2682c;
+  --corte-claro: #ff8a55;
+  --corte-fundo: #a53c11;
+  --sol: #ffc47f;
+  --vidro: #8fc6d6;
+
+  --fonte-display: "AA Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --fonte-texto: "AA Texto", "Segoe UI", system-ui, sans-serif;
+  --fonte-cota: "AA Cota", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --raio: 2px;
+  --suave: cubic-bezier(.2, .7, .2, 1);
+}
