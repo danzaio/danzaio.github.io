@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://danzaio.github.io/andaraberto/">
   <meta property="og:title" content="Andar Aberto | Visite o imóvel na planta em 3D">
   <meta property="og:description" content="Escolha o andar, entre na sala e mude a hora do dia. Assista ao filme de 36 segundos ou explore a maquete no navegador.">
-  <meta property="og:image" content="https://danzaio.github.io/andaraberto/compartilhar.jpg">
+  <meta property="og:image" content="https://danzaio.github.io/andaraberto/compartilhar.jpg?previa=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Meraki Allure ao anoitecer na maquete do Andar Aberto">
@@ -24,8 +24,8 @@
   <link rel="preload" href="./site/fontes/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./site/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./tokens.css">
-  <link rel="stylesheet" href="./pagina.css">
-  <script src="./pagina.js" defer></script>
+  <link rel="stylesheet" href="./pagina.css?previa=2">
+  <script src="./pagina.js?previa=2" defer></script>
 </head>
 <body>
   <svg class="icones" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -38,7 +38,7 @@
   <main>
     <section class="abertura" id="inicio" aria-labelledby="titulo">
       <div class="paisagem">
-        <img id="fachada" src="./luz-do-dia/1060.webp" alt="Fachada do Meraki Allure na maquete, em Jurerê" fetchpriority="high" width="1920" height="1344">
+        <img id="fachada" src="./luz-do-dia/1060.webp?previa=2" alt="Fachada do Meraki Allure na maquete, em Jurerê" fetchpriority="high" width="1920" height="1344">
       </div>
       <header class="largura">
         <a href="#inicio" class="marca"><img src="./site/marca/logo-deitado-escuro.svg" alt="Andar Aberto" width="944" height="250"></a>
@@ -101,7 +101,7 @@
             </a>
           </div>
           <a class="tela" href="./ver.html?p=meraki&amp;v=janela&amp;andar=3&amp;janela=0&amp;t=990">
-            <img src="./sala.webp" width="1920" height="1080" alt="Abrir a sala na maquete 3D" loading="lazy">
+            <img src="./sala.webp?previa=2" width="1920" height="1080" alt="Abrir a sala na maquete 3D" loading="lazy">
           </a>
         </div>
         <p class="nota">Estudo independente do Andar Aberto sobre o Meraki Allure by Atrinca, sem vínculo com a incorporadora. Planta, vistas e entorno ilustrativos. As estimativas de sol e chuva desconsideram obstáculos externos.</p>
@@ -112,18 +112,16 @@
       <p class="etiqueta">Filme de apresentação</p>
       <div class="dupla">
         <h2 id="titulo-filme">A visita em 36 segundos<span>.</span></h2>
-        <a class="link" href="./site/filme/andar-aberto.mp4" download="Andar-Aberto-1080p.mp4">Baixar em Full HD
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14l-6-6m6 6 6-6M3 17v4h18v-4"/></svg>
-        </a>
+        <a class="link" href="#contato">Quero um filme para meu projeto <svg aria-hidden="true"><use href="#seta"/></svg></a>
       </div>
       <div id="trailer">
-      <video id="trailer-andar" controls playsinline preload="none" poster="./site/filme/andar-aberto-capa.webp" width="1920" height="1080" aria-label="Demonstração do Andar Aberto, com música e sem locução">
-        <source src="./site/filme/andar-aberto-720p.mp4" type="video/mp4" media="(max-width: 900px)">
-        <source src="./site/filme/andar-aberto.mp4" type="video/mp4">
-        <a href="./site/filme/andar-aberto-720p.mp4">Abrir vídeo</a>
-      </video>
+        <video id="trailer-andar" controls controlslist="nodownload" playsinline preload="none" poster="./site/filme/andar-aberto-capa.webp?previa=2" width="1920" height="1080" aria-label="Demonstração do Andar Aberto, com música e sem locução">
+          <source src="./site/filme/andar-aberto-720p.mp4?previa=2" type="video/mp4" media="(max-width: 900px)">
+          <source src="./site/filme/andar-aberto.mp4?previa=2" type="video/mp4">
+          <a href="./site/filme/andar-aberto-720p.mp4?previa=2">Abrir vídeo</a>
+        </video>
       </div>
-      <a class="leve" href="./site/filme/andar-aberto-720p.mp4" download="Andar-Aberto-720p.mp4">Baixar versão leve para WhatsApp · 9,4 MB</a>
+      <p class="licenca">Prévia comercial para avaliação. A publicação do filme e das imagens requer autorização do Andar Aberto.</p>
     </section>
 
     <section id="contato" aria-labelledby="titulo-contato">

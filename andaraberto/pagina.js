@@ -15,7 +15,7 @@ function mostrarHora() {
   destino.searchParams.set('t',t);
   visitar.href=destino.href;
   const foto = new Image();
-  foto.src = `./luz-do-dia/${t}.webp`;
+  foto.src = `./luz-do-dia/${t}.webp?previa=2`;
   foto.decode().then(()=>{
     if (hora.valueAsNumber === t) fachada.src=foto.src;
   }).catch(()=>{
@@ -33,7 +33,7 @@ for (const link of document.querySelectorAll('[data-tela]')) {
     document.querySelector('.atual').classList.remove('atual');
     link.classList.add('atual');
     tela.href=link.href;
-    captura.src=`./${link.dataset.tela}.webp`;
+    captura.src=`./${link.dataset.tela}.webp?previa=2`;
     captura.alt=`Abrir em 3D: ${link.querySelector('strong').textContent}`;
   }
   link.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') destacar() });

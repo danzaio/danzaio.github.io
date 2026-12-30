@@ -25,7 +25,7 @@ header { height:clamp(82px,10.6svh,112px); border-bottom:1px solid rgb(255 255 2
 nav,.falar,.botao,.assistir,.acoes,.link,.local,.horario,.controle { display:flex; align-items:center }
 nav { gap:clamp(22px,3vw,52px); font-size:.9375rem; font-weight:500 }
 nav a,footer>a { padding-block:12px }
-nav a,.falar,.botao,.link,.assistir,footer a,.leve { transition:color .18s,background-color .18s,border-color .18s }
+nav a,.falar,.botao,.link,.assistir,footer a { transition:color .18s,background-color .18s,border-color .18s }
 .falar { gap:17px; border:1px solid rgb(255 255 255/.55); border-radius:6px; padding:0 18px; height:46px; font-size:.9375rem; font-weight:550 }
 .falar svg { width:16px }
 .chamada { align-self:center; padding-block:52px }
@@ -74,7 +74,7 @@ output { font:500 1.4rem var(--fonte-cota) }
 .filme { max-width:min(1500px,133.33svh); padding-block:clamp(42px,6vw,104px) }
 #trailer,.filme video { scroll-margin-top:min(4svh,32px) }
 .filme video { aspect-ratio:16/9; max-height:75svh; background:#080e11; border-radius:5px }
-.leve { display:inline-block; margin-top:12px; padding:10px 0; color:#ccd4d4; font-size:.9375rem; text-decoration:underline; text-underline-offset:4px }
+.licenca { margin-top:18px; color:#ccd4d4; font-size:.9375rem }
 .contato { display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:start }
 .contato h2 { margin-top:24px; font-size:clamp(3.25rem,6.4vw,7rem) }
 .contato div+div { max-width:53ch; font-size:clamp(1.1rem,1.5vw,1.4rem) }
@@ -149,7 +149,7 @@ footer>a:last-child { font-size:.94rem }
   .rodape-cena .local { border-top:1px solid var(--linha-escura); padding-top:16px }
   .filme { max-width:none }
   .experiencia,.filme,#contato { padding-block:52px }
-  .leve { font-size:.87rem }
+  .licenca { font-size:.87rem }
   .contato div+div { font-size:1.06rem }
   footer { gap:10px }
 }

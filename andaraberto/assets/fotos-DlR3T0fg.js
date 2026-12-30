@@ -1,0 +1,1 @@
+import{t as e}from"./cobertura-sOaKuQdT.js";function t(){return{piscina:{pos:[-1.55,e+1.72,.6],alvo:[-8.9,e+.6,-1],fov:60},gourmet:{pos:[5.6,e+1.7,3.2],alvo:[.4,e+1,-2.8],fov:60}}}export{t as fotos};
